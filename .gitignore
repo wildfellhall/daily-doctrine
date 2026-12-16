@@ -1,0 +1,17 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.DS_Store
+*.tsbuildinfo
+AGENTS.md
+artifacts/
+.env
+.env.*
+*.local
+public/fonts/manrope.ttf
+public/fonts/Manrope-OFL.txt
+public/fonts/im-fell-english.ttf
+public/fonts/IM-Fell-English-OFL.txt
+public/fonts/la-belle-aurore.ttf
+public/fonts/La-Belle-Aurore-OFL.txt

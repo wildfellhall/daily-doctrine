@@ -1,0 +1,9 @@
+- Daily Doctrine: one daily writing prompt per doctrine.
+- Philosophy, Constitution, and Personal Code; randomized prompts and ordered manuscripts.
+- Browser autosave, completion tracking, and Markdown/JSON exports.
+- Procedural vellum, linen, floral lace, and sculpted gold; locally served fonts.
+- Built with React, TypeScript, Vite, and OGL.
+- Run: `npm ci && npm run dev` → `http://127.0.0.1:5175`.
+- Check: `npm test && npm run build`.
+- Browser tests: `npx playwright install chromium && npm run test:e2e`.
+- Writing stays in this browser and origin; export backups before clearing browser data.

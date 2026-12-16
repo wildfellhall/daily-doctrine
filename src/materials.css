@@ -1,0 +1,160 @@
+/* Live shader layers; all fallback surfaces below are CSS gradients and shadows. */
+.material-surface{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.material-surface canvas{display:block;width:100%;height:100%;pointer-events:none}
+.material-surface[data-renderer=css] canvas{visibility:hidden}
+.material-surface[data-renderer=webgl]::before{display:none}
+.material-paper{filter:drop-shadow(0 2px 2px #a77b4820)}
+.material-paper::before{content:'';position:absolute;inset:4px;background-color:var(--paper);background-image:radial-gradient(ellipse at 0 40%,#aa804412,transparent 14%),radial-gradient(ellipse at 100% 80%,#aa804415,transparent 12%),repeating-linear-gradient(23deg,#91754807 0 .6px,transparent .6px 3px),repeating-linear-gradient(113deg,#fff9 0 .5px,transparent .5px 4px);box-shadow:inset 0 0 3px 1px #c6a66c40,inset 0 0 14px #c9a56318;clip-path:polygon(.2% .1%,9% .3%,18% .1%,28% .3%,38% .05%,49% .2%,59% 0,69% .25%,79% .1%,89% .25%,99.8% .1%,99.9% 12%,99.7% 23%,100% 35%,99.8% 49%,100% 62%,99.8% 74%,99.9% 87%,99.8% 99.7%,90% 99.9%,79% 99.7%,68% 100%,58% 99.7%,49% 99.9%,38% 99.7%,28% 99.9%,17% 99.8%,7% 100%,.2% 99.7%,.1% 87%,.3% 75%,0 62%,.2% 49%,.1% 36%,.3% 24%,0 12%)}
+.material-lace{position:fixed;inset:0;width:100%;height:100%;z-index:2;--lace-inline:36px;--lace-block:49px;filter:drop-shadow(0 1px .5px #b5807320)}
+.material-lace::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 3px,#fff 3px 3.7px,#c8c5c080 3.7px 4px,transparent 4px 7px),repeating-linear-gradient(-45deg,transparent 0 3px,#fff 3px 3.7px,#c8c5c070 3.7px 4px,transparent 4px 7px),repeating-linear-gradient(0deg,#fffa 0 .5px,transparent .5px 2px);mask:radial-gradient(ellipse 20px 32px at 20px 0,#000 98%,transparent 100%) top/40px 35px repeat-x,radial-gradient(ellipse 20px 32px at 20px 100%,#000 98%,transparent 100%) bottom/40px 35px repeat-x,radial-gradient(ellipse 24px 20px at 0 20px,#000 98%,transparent 100%) left/25px 40px repeat-y,radial-gradient(ellipse 24px 20px at 100% 20px,#000 98%,transparent 100%) right/25px 40px repeat-y}
+.material-fabric{position:fixed;inset:0;z-index:-1}
+.material-frame{--frame-scale:1;filter:drop-shadow(0 1px .65px #70481955) drop-shadow(0 3px 2px #8b5c2920)}
+.material-frame::before{content:'';position:absolute;inset:6px;border:9px ridge #c5a15a;border-radius:3px;box-shadow:inset 0 1px 1px #fff3be,inset 0 -1px 2px #74501f,0 2px 3px #80552940;outline:1px solid #a37a35;outline-offset:2px}
+.material-fabric::before{content:'';position:absolute;inset:0;background-color:#f8dedb;background-image:repeating-linear-gradient(0deg,#fff3 0 .7px,transparent .7px 2.8px,#9b5e4c10 2.8px 3.2px),repeating-linear-gradient(90deg,#fff3 0 .6px,transparent .6px 2.5px,#9b5e4c0d 2.5px 3px);background-blend-mode:soft-light}
+body::before,body::after{display:none}
+.app-shell{width:min(1440px,calc(100% - 88px));padding-top:47px;padding-bottom:36px}
+.daily-sheet{padding-top:5px}
+.daily-sheet .manuscript-page{min-height:calc(100svh - 180px);isolation:isolate;background:transparent;border:0;box-shadow:none;filter:none}
+.daily-sheet .manuscript-page::before,.daily-sheet .manuscript-page::after{display:none}
+.daily-sheet .manuscript-page:focus-within{box-shadow:none}
+.daily-sheet .manuscript-page>.material-surface{position:absolute;inset:0;z-index:0}
+.reading-page,.sample-page{isolation:isolate;background:transparent;border-color:transparent;box-shadow:none}
+.reading-page::after,.sample-page::after{display:none}
+.reading-page>.material-surface,.sample-page>.material-surface{z-index:-1}
+.sample-page::before{z-index:0;border-color:#d78fac44;inset:19px;pointer-events:none}
+.sample-page> :not(.material-surface){position:relative;z-index:1}
+.paper-vellum{background-color:#fcf4e3;background-image:repeating-linear-gradient(23deg,#a2835010 0 .6px,transparent .6px 3px)}
+.paper-cotton{background:#fffaf0}.paper-parchment{background:#f7eacd}
+.paper-swatch::after{display:none}
+.sheet-footer{border-top-color:#cfb8ad66}.sheet-section{border-left-color:#d7a0b866}
+.seal-wax{box-shadow:inset 1px 2px 3px #ffe5ef80,inset -2px -3px 3px #a33e6b45,1px 3px 4px #b3638528;text-shadow:0 1px 0 #ffe2ee80}
+[data-texture=false] .material-paper::before{background-image:radial-gradient(ellipse at 0 40%,#aa804412,transparent 14%),radial-gradient(ellipse at 100% 80%,#aa804415,transparent 12%)}
+@media(max-width:620px){
+  .material-lace{--lace-inline:20px;--lace-block:33px}
+  .material-lace::before{mask-size:30px 22px,30px 22px,13px 30px,13px 30px}
+  .app-shell{width:calc(100% - 38px);padding-top:35px;padding-bottom:25px}
+  .daily-sheet .manuscript-page{min-height:calc(100svh - 170px);padding-left:22px;padding-right:22px}
+}
+
+/* Rose linen, ivory cotton, and the same letterpress face throughout the desk. */
+:root{font-family:var(--serif);font-size:18px;font-weight:500;--background:#f8dedb;--rose:#bd7c86;--rose-deep:#9d5865;--rose-pale:#e9bac0;--muted:#80675e;--line:#d8c0b5}
+:root[data-paper=cotton],:root[data-paper=parchment]{--background:#f8dedb}
+body{background:transparent}
+.masthead nav{gap:29px}
+.nav-item{font-family:var(--serif);font-size:22px;line-height:1.2;font-weight:500;letter-spacing:.1px;color:#75584f;min-height:44px;padding:9px 0;gap:8px}
+.nav-item svg{width:14px;height:14px;color:#af837d}
+.nav-item.active{color:var(--rose-deep)}
+.nav-item.active::after{height:1px;bottom:3px;background:linear-gradient(90deg,transparent,#bc858e 20%,#bc858e 80%,transparent)}
+.nav-divider{display:none}
+.sheet-footer .button{font-family:var(--serif);font-size:20px;letter-spacing:.1px}
+.sheet-footer .button-outline{border-color:#ba938344;box-shadow:inset 0 0 0 3px #fffbf529;padding:7px 17px}
+.sheet-footer .seal-action{display:inline-flex;align-items:center;gap:16px;min-height:51px;padding:0 2px 0 14px;border:0;background:transparent;box-shadow:none;color:var(--rose-deep)}
+.seal-action>span:first-child{font-family:var(--hand);font-size:29px;line-height:1.3;filter:url(#written-ink)}
+.seal-action .seal-mark{width:45px;height:45px;transition:transform .18s,filter .18s;filter:drop-shadow(0 1px 1px #8f4d4126)}
+.seal-action .seal-ring{width:33px;height:33px;outline-offset:2px}
+.seal-action .seal-ring::after{inset:-5px}
+.seal-action .seal-letter{font-size:24px;line-height:1}
+.seal-action .seal-star{font-size:5px;margin-bottom:2px}
+.seal-action:disabled{opacity:.53}
+.seal-action:hover:not(:disabled){color:#7c444e;background:none}
+.seal-action:hover:not(:disabled) .seal-mark{transform:translateY(-1px) rotate(-4deg);filter:drop-shadow(0 3px 2px #8f4d4136)}
+.seal-action:active:not(:disabled) .seal-mark{transform:translateY(1px) scale(.97)}
+.seal-wax{color:#945563;background:radial-gradient(circle at 32% 24%,#efc3c4,#d59b9f 48%,#e1adb0 67%,#c3838c);box-shadow:inset 1px 2px 2px #ffe9e380,inset -1px -2px 2px #96545d45,0 2px 3px #8b564124;text-shadow:0 1px 0 #ffe8e280}
+.toast{background:#945c65;bottom:48px}
+@media(max-width:800px){.nav-item{font-size:20px}.masthead nav{gap:22px}}
+@media(max-width:620px){
+  .masthead{height:79px;gap:5px;padding-top:3px;padding-bottom:8px}
+  .masthead nav{gap:22px;height:31px}
+  .nav-item{font-size:18px;min-height:32px;padding:5px 0;gap:6px}
+  .nav-item svg{width:12px;height:12px}
+  .sheet-footer .button{font-size:18px}
+  .sheet-footer .seal-action{padding:0;gap:9px;min-height:45px}
+  .seal-action>span:first-child{font-size:26px}
+  .seal-action .seal-mark{width:40px;height:40px}
+  .seal-action .seal-ring{width:29px;height:29px}
+  .seal-action .seal-letter{font-size:21px}
+  .seal-action .seal-star{font-size:5px}
+  .toast{bottom:35px}
+}
+@media(prefers-reduced-motion:reduce){.seal-action .seal-mark{transition:none}}
+
+/* Small labels are printed, with script reserved for the handwritten page. */
+.sheet-meta{font-size:15px;letter-spacing:.2px;gap:17px}
+.sheet-doctrine{font-size:14px;letter-spacing:.9px;line-height:1.3}
+.sheet-section{font-size:13px;letter-spacing:.7px;border-left-color:#c9a7a05c}
+.sheet-meta time{font-size:15px;font-variant-numeric:lining-nums}
+.sheet-status{font-size:15px;gap:20px;line-height:1.3}
+.sheet-footer .daily-note{font-size:15px}
+.sheet-footer{border-top-color:#ccb29950}
+.eyebrow,.view-heading .eyebrow,.appearance-preview>.eyebrow{font-size:13px;letter-spacing:1.5px}
+.button,.view-heading>.button{font-size:17px;font-weight:500}
+.text-link,.back-link{font-size:18px}
+.doctrine-option{font-size:19px}
+.option-detail{font-size:16px}
+.swatch-option,.ink-option,.seal-option,.texture-option{font-size:17px}
+.settings-saved,.export-setting p,.storage-warning{font-size:16px}
+.cover-volume,.cover-bottom,.sample-volume{font-size:12px}
+.card-progress-label,.content-state,.reading-title,.reading-bottom,.finished-page p{font-size:16px}
+.contents-toolbar h2>span{font-family:var(--serif);font-size:16px}
+.segmented button{font-size:16px}
+.site-footer,.site-footer>div{font-size:14px}
+.toast{font-size:17px}
+.sample-page::before{border-color:#be8d9644}
+@media(max-width:800px){.ink-options{flex-wrap:wrap}.ink-option{padding:8px}.contents-toolbar{flex-wrap:wrap}}
+@media(max-width:620px){
+  .sheet-meta{gap:8px;row-gap:5px}
+  .sheet-doctrine{font-size:12px;letter-spacing:.5px;gap:5px}
+  .sheet-section{font-size:11px;letter-spacing:.3px;padding-left:8px}
+  .sheet-meta time{font-size:13px}
+  .sheet-status{font-size:13px;gap:4px;line-height:1.3}
+  .sheet-footer .daily-note{font-size:14px}
+  .view-heading>.button{font-size:16px}
+  .eyebrow,.view-heading .eyebrow{font-size:12px;letter-spacing:1px}
+  .settings-saved{font-size:14px}
+  .swatch-option,.ink-option,.seal-option,.texture-option{font-size:16px}
+  .ink-options{gap:8px;flex-wrap:nowrap}
+  .ink-option{padding:8px 5px;gap:6px}
+  .seal-options{gap:7px}
+  .card-progress-label,.content-state,.reading-bottom{font-size:15px}
+  .contents-toolbar h2>span{font-size:15px}
+  .segmented button{font-size:15px}
+  .reading-bottom .text-link{font-size:17px}
+  .site-footer>div{font-size:12px}
+  .toast{font-size:16px}
+}
+
+/* Carved gold follows the paper, with room inside each corner for its scrollwork. */
+:root{--gold:#ad873d;--gold-light:#dec58d}
+.daily-sheet .manuscript-page{padding:44px 57px 31px}
+.reading-page{padding:48px 57px}
+.sample-page>.material-frame{--frame-scale:.72}
+.sample-page::before{display:none}
+.brand .monogram,.nav-item svg{color:var(--gold)}
+.sample-volume{color:#a48449}
+.sheet-footer{border-top-color:#ba985a40}
+.sheet-section{border-left-color:#ba985a50}
+.button-outline{border-color:#b3956a66}
+.doctrine-option.selected,.ink-option.selected,.seal-option.selected{border-color:#b3956a77;background:#fff8e82e}
+.cover-border{border-color:#b3956a80}
+.cover-border::after{border-color:#b3956a38}
+.cover-volume,.cover-bottom{color:#9a7848}
+.nav-item.active::after{background:linear-gradient(90deg,transparent,#b89b65 20%,#b89b65 80%,transparent)}
+@media(max-width:800px){
+  .daily-sheet .manuscript-page{padding:39px 42px 29px}
+}
+@media(max-width:620px){
+  .material-frame{--frame-scale:.62;filter:drop-shadow(0 1px .5px #70481940) drop-shadow(0 2px 1px #8b5c2918)}
+  .material-frame::before{inset:4px;border-width:6px}
+  .daily-sheet .manuscript-page{padding:32px 29px 24px}
+  .reading-page{padding:35px 29px}
+  .sheet-title{margin-top:17px}
+  .toast{bottom:40px}
+}
+@media(max-width:370px){
+  .daily-sheet .manuscript-page{padding-left:25px;padding-right:25px}
+  .sheet-footer .seal-action{gap:6px}
+  .seal-action>span:first-child{font-size:24px}
+  .seal-action .seal-mark{width:35px;height:35px}
+  .seal-action .seal-ring{width:26px;height:26px}
+  .sheet-status{font-size:12px}
+}
